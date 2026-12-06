@@ -3,418 +3,555 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>João Paulo Dantas | Analista de Sistemas ERP</title>
     <meta name="description" content="Portfólio de João Paulo Dantas - Analista de Sistemas ERP, especialista em Protheus, Logix, ADVPL e Banco de Dados.">
     <meta name="keywords" content="Protheus, ADVPL, Totvs, Logix, Analista de Sistemas, SQL Informix, ERP">
     <meta name="author" content="João Paulo Dantas">
+    <meta name="theme-color" content="#0e1a2b">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            /* FUNDO ESCURO INSPIRADO NO MODELO */
-            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            /* CARDS BRANCOS DE ALTO CONTRASTE */
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --primary: #0284c7;
-            --primary-hover: #0369a1;
-            --primary-light: #f0f9ff;
-            --border-color: #e2e8f0;
-            --shadow-premium: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            --paper: #f6f4ef;
+            --surface: #ffffff;
+            --ink: #0e1a2b;
+            --ink-soft: #3d4a5c;
+            --muted: #6b7686;
+            --line: #e4e0d6;
+            --accent: #1f5f8b;
+            --accent-soft: #e8eff5;
+            --gold: #b08d57;
+            --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --radius: 14px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 50px auto;
-            padding: 0 20px;
+        a { color: inherit; }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .layout {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 56px 28px;
             display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 35px;
+            grid-template-columns: 330px 1fr;
+            gap: 64px;
             align-items: start;
         }
 
+        /* ---------- PERFIL ---------- */
         aside {
-            background-color: var(--bg-card);
-            border-radius: 16px;
-            padding: 40px 25px;
-            text-align: center;
             position: sticky;
-            top: 50px;
-            box-shadow: var(--shadow-premium);
+            top: 40px;
+            background: var(--ink);
+            color: #e9edf2;
+            border-radius: 20px;
+            padding: 44px 32px 36px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        aside::before {
+            content: '';
+            position: absolute;
+            inset: -40% -40% auto auto;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(31, 95, 139, 0.55), transparent 70%);
+            z-index: -1;
+        }
+
+        .profile-img {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(140deg, var(--gold), rgba(176, 141, 87, 0.15));
+            margin-bottom: 28px;
         }
 
         .profile-img img {
-            width: 150px;
-            height: 150px;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             border-radius: 50%;
-            border: 4px solid var(--primary-light);
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid var(--ink);
+            display: block;
         }
 
         aside h1 {
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 6px;
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.9rem;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: #ffffff;
         }
 
-        aside h2 {
-            font-size: 0.95rem;
+        aside .role {
+            margin-top: 10px;
+            font-size: 0.78rem;
             font-weight: 600;
-            color: var(--primary);
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 25px;
+            color: var(--gold);
         }
 
-        .sidebar-contacts {
-            text-align: left;
-            border-top: 1px solid var(--border-color);
-            padding-top: 25px;
-            margin-bottom: 25px;
+        .contacts {
+            list-style: none;
+            margin: 30px 0;
+            padding: 26px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            gap: 14px;
         }
 
-        .sidebar-contacts a {
+        .contacts a {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: var(--text-muted);
+            font-size: 0.88rem;
+            color: #b9c3cf;
             text-decoration: none;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
+            word-break: break-word;
             transition: color 0.2s;
         }
 
-        .sidebar-contacts a:hover {
-            color: var(--primary);
-        }
+        .contacts a:hover { color: #ffffff; }
+        .contacts .icon { color: var(--gold); }
+
+        .actions { display: grid; gap: 10px; }
 
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 12px;
-            transition: all 0.2s;
+            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
         }
 
         .btn.primary {
-            background-color: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+            background: #ffffff;
+            color: var(--ink);
         }
 
         .btn.primary:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
+            background: var(--gold);
+            color: #ffffff;
+            transform: translateY(-1px);
         }
 
-        .btn.secondary {
-            border: 1px solid var(--border-color);
-            background-color: transparent;
-            color: var(--text-muted);
+        .btn.ghost {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #dde3ea;
         }
 
-        .btn.secondary:hover {
-            background-color: #f8fafc;
-            color: var(--text-main);
-            border-color: var(--primary);
-        }
-
-        main {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        section {
-            background-color: var(--bg-card);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: var(--shadow-premium);
-        }
-
-        .welcome-card {
-            background: linear-gradient(to right, #ffffff, var(--primary-light)); 
-            border-left: 5px solid var(--primary); 
-        }
-
-        .welcome-title {
-            font-size: 1.8rem;
-            color: var(--text-main);
-            margin-bottom: 15px;
-        }
-
-        .welcome-text {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .welcome-text strong {
-            color: var(--primary);
-        }
-
-        .section-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 25px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #f1f5f9;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 45px;
-            height: 2px;
-            background-color: var(--primary);
-        }
-
-        .about-text {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-        
-        .about-text p {
-            margin-bottom: 15px;
-        }
-
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-badge {
-            background-color: #f8fafc;
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-            transition: all 0.2s;
-        }
-
-        .skill-badge:hover {
-            border-color: var(--primary);
-            background-color: var(--primary-light);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .timeline-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .timeline-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .timeline-info h3 {
-            font-size: 1.05rem;
-            color: var(--text-main);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .timeline-info p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .timeline-action .btn-inline {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 14px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--primary);
-            background-color: var(--primary-light);
-            border: none;
-            border-radius: 6px;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: all 0.2s;
-        }
-
-        .timeline-action .btn-inline:hover {
-            background-color: var(--primary);
+        .btn.ghost:hover {
+            border-color: rgba(255, 255, 255, 0.45);
             color: #ffffff;
         }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+        /* ---------- CONTEÚDO ---------- */
+        main { min-width: 0; }
 
-        .project-card {
-            background: #f8fafc;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.2s;
-        }
+        .hero { padding: 12px 0 56px; }
 
-        .project-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-3px);
-            background-color: #ffffff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .project-card h3 {
-            font-size: 1.1rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
-
-        .project-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent);
             margin-bottom: 20px;
         }
 
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
+        .eyebrow::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: currentColor;
         }
 
-        .project-tags span {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 4px;
+        .hero h2 {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            max-width: 16ch;
+        }
+
+        .hero h2 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero p {
+            margin-top: 22px;
+            max-width: 56ch;
+            font-size: 1.08rem;
+            color: var(--ink-soft);
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 36px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+        }
+
+        .hero-stats strong {
+            display: block;
+            font-family: var(--serif);
             font-weight: 500;
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .hero-stats span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        section.block {
+            padding: 52px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .section-head .num {
+            font-family: var(--serif);
+            font-size: 0.95rem;
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .section-head h3 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .prose p {
+            color: var(--ink-soft);
+            max-width: 68ch;
+        }
+
+        .prose p + p { margin-top: 16px; }
+        .prose strong { color: var(--ink); font-weight: 600; }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .prose + .tags { margin-top: 26px; }
+
+        .tag {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .skill-groups {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-group {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .skill-group h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .skill-group .tag { background: var(--paper); }
+
+        /* Lista de formação / certificações */
+        .entries {
+            list-style: none;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .entry a {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 26px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .entry + .entry { border-top: 1px solid var(--line); }
+        .entry a:hover { background: #fbfaf7; }
+
+        .entry h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+
+        .entry p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .entry .issuer {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .entry .go {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .entry .go .icon {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s;
+        }
+
+        .entry a:hover .go .icon { transform: translate(2px, -2px); }
+
+        /* Projetos */
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .project {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+        }
+
+        .project:hover {
+            border-color: #cfd8e1;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px -24px rgba(14, 26, 43, 0.35);
+        }
+
+        .project .p-num {
+            font-family: var(--serif);
+            font-style: italic;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .project h4 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 1.3rem;
+            line-height: 1.25;
+            margin: 6px 0 12px;
+        }
+
+        .project p {
+            font-size: 0.93rem;
+            color: var(--ink-soft);
+        }
+
+        .project .tags { margin-top: auto; gap: 6px; }
+
+        .project .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: var(--paper);
         }
 
         footer {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-            text-align: center;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
+            border-top: 1px solid var(--line);
+            margin-top: 20px;
+            padding: 32px 0 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        footer a { text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        /* Animação de entrada */
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal {
+                opacity: 0;
+                transform: translateY(14px);
+                transition: opacity 0.7s ease, transform 0.7s ease;
+            }
+            .reveal.visible {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .skill-groups { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 900px) {
-            .container {
+            .layout {
                 grid-template-columns: 1fr;
-                margin: 20px auto;
-                gap: 25px;
+                gap: 40px;
+                padding: 24px 18px 40px;
             }
 
-            aside {
-                position: relative;
-                top: 0;
-                padding: 30px 20px;
-            }
-
-            section {
-                padding: 30px 20px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline-item {
-                flex-direction: column;
-                gap: 12px;
-            }
+            aside { position: relative; top: 0; padding: 36px 26px 30px; }
+            .hero { padding-top: 0; }
+            .projects, .skill-groups { grid-template-columns: 1fr; }
+            .entry a { grid-template-columns: 1fr; gap: 10px; padding: 18px 20px; }
+            .project { padding: 24px; }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+    </svg>
 
-        <!-- LATERAL ESQUERDA (PERFIL) -->
+    <div class="layout">
+
+        <!-- PERFIL -->
         <aside>
             <div class="profile-img">
-                <img src="foto1.jpg" alt="João Paulo Dantas">
+                <img src="foto1.jpg" alt="Foto de João Paulo Dantas">
             </div>
             <h1>João Paulo Dantas</h1>
-            <h2>Analista de Sistemas ERP</h2>
+            <p class="role">Analista de Sistemas ERP</p>
 
-            <div class="sidebar-contacts">
-                <a href="tel:+5511953302043">📞 (11) 95330-2043</a>
-                <a href="mailto:joaopaulo_74@outlook.com">📧 joaopaulo_74@outlook.com</a>
-                <a href="https://github.com/JoaoPauloDantas" target="_blank">💻 github.com/JoaoPauloDantas</a>
+            <ul class="contacts">
+                <li><a href="tel:+5511953302043"><svg class="icon"><use href="#i-phone"/></svg>(11) 95330-2043</a></li>
+                <li><a href="mailto:joaopaulo_74@outlook.com"><svg class="icon"><use href="#i-mail"/></svg>joaopaulo_74@outlook.com</a></li>
+                <li><a href="https://github.com/JoaoPauloDantas" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>github.com/JoaoPauloDantas</a></li>
+            </ul>
+
+            <div class="actions">
+                <a href="curriculo.pdf" class="btn primary" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg>Baixar Currículo</a>
+                <a href="https://www.linkedin.com/in/joão-paulo-dantas-207416240" class="btn ghost" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+                <a href="https://wa.me/5511953302043" class="btn ghost" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>WhatsApp</a>
             </div>
-
-            <a href="curriculo.pdf" class="btn primary" target="_blank">📄 Baixar Currículo</a>
-            <a href="https://www.linkedin.com/in/joão-paulo-dantas-207416240" class="btn secondary" target="_blank">Acessar LinkedIn</a>
-            <a href="https://wa.me/5511953302043" class="btn secondary" target="_blank">Conversar no WhatsApp</a>
         </aside>
 
-        <!-- COLUNA DA DIREITA (CONTEÚDO) -->
         <main>
-            
-            <!-- SEÇÃO BEM-VINDO -->
-            <section id="welcome" class="welcome-card">
-                <h1 class="welcome-title">Bem-vindo ao meu Portfólio Profissional</h1>
-                <p class="welcome-text">
-                    Olá! Sou o <strong>João Paulo Dantas</strong>. Explore minha trajetória técnica em sistemas ERP Logix e Protheus. 
-                </p>
-            </section>
 
-            <!-- SEÇÃO SOBRE MIM -->
-            <section id="sobre">
-                <h2 class="section-title">Sobre Mim</h2>
-                <div class="about-text">
+            <!-- APRESENTAÇÃO -->
+            <header class="hero reveal">
+                <span class="eyebrow">Portfólio Profissional</span>
+                <h2>Sistemas ERP que <em>sustentam</em> o negócio.</h2>
+                <p>
+                    Olá! Sou o João Paulo Dantas. Explore minha trajetória técnica em sistemas ERP Logix e Protheus —
+                    da implantação e parametrização ao desenvolvimento em ADVPL e às integrações de dados.
+                </p>
+                <div class="hero-stats">
+                    <div><strong>15</strong><span>Certificações</span></div>
+                    <div><strong>2</strong><span>ERPs: Protheus &amp; Logix</span></div>
+                    <div><strong>3</strong><span>Bancos de dados</span></div>
+                </div>
+            </header>
+
+            <!-- SOBRE -->
+            <section class="block reveal" id="sobre">
+                <div class="section-head"><span class="num">01</span><h3>Sobre Mim</h3></div>
+                <div class="prose">
                     <p>
                         Analista de Sistemas com experiência prática nos ecossistemas ERP Protheus e Logix. Atuação voltada para o suporte ao sistema, parametrização de módulos e participação ativa em projetos de implantação, incluindo o levantamento de requisitos e mapeamento de processos de negócio.
                     </p>
@@ -424,10 +561,10 @@
                 </div>
             </section>
 
-            <!-- SEÇÃO PERFIL PESSOAL & SOFT SKILLS -->
-            <section id="perfil-pessoal">
-                <h2 class="section-title">Perfil & Soft Skills</h2>
-                <div class="about-text">
+            <!-- PERFIL & SOFT SKILLS -->
+            <section class="block reveal" id="perfil-pessoal">
+                <div class="section-head"><span class="num">02</span><h3>Perfil &amp; Soft Skills</h3></div>
+                <div class="prose">
                     <p>
                         Sou um profissional movido pela <strong>colaboração</strong> e pelo aprendizado contínuo. Tenho facilidade em estabelecer conexões interpessoais e prezo por um ambiente de trabalho onde ideias divergentes são bem-vindas, acreditando que a diversidade de pontos de vista enriquece a solução final.
                     </p>
@@ -435,264 +572,227 @@
                         Com uma <strong>comunicação clara e assertiva</strong>, sinto-me motivado ao embarcar em novos projetos e encaro mudanças como oportunidades de inovação e evolução profissional. Minha adaptabilidade me permite transitar bem entre diferentes equipes e desafios tecnológicos.
                     </p>
                 </div>
-                <div class="skills-grid" style="margin-top: 20px;">
-                    <div class="skill-badge">Comunicação Assertiva</div>
-                    <div class="skill-badge">Adaptabilidade</div>
-                    <div class="skill-badge">Trabalho em Equipe</div>
-                    <div class="skill-badge">Aberto a Feedbacks</div>
-                    <div class="skill-badge">Lifelong Learning</div>
-                </div>
-            </section>
-            
-            <!-- SEÇÃO COMPETÊNCIAS -->
-            <section id="skills">
-                <h2 class="section-title">Competências</h2>
-                <div class="skills-grid">
-                    <div class="skill-badge">Protheus</div>
-                    <div class="skill-badge">Logix</div>
-                    <div class="skill-badge">ADVPL</div>
-                    <div class="skill-badge">MVC Protheus</div>
-                    <div class="skill-badge">SQL Informix</div>
-                    <div class="skill-badge">Oracle</div>
-                    <div class="skill-badge">MySQL</div>
-                    <div class="skill-badge">EDI</div>
-                    <div class="skill-badge">REST</div>
-                    <div class="skill-badge">API</div>
-                    <div class="skill-badge">Schedule</div>
-                    <div class="skill-badge">PO-UI</div>
-                    <div class="skill-badge">Implantação ERP</div>
-                    <div class="skill-badge">Mapeamento de Processos</div>
+                <div class="tags">
+                    <span class="tag">Comunicação Assertiva</span>
+                    <span class="tag">Adaptabilidade</span>
+                    <span class="tag">Trabalho em Equipe</span>
+                    <span class="tag">Aberto a Feedbacks</span>
+                    <span class="tag">Lifelong Learning</span>
                 </div>
             </section>
 
-            <!-- SEÇÃO FORMAÇÃO -->
-            <section id="formacao">
-                <h2 class="section-title">Formação Acadêmica</h2>
-                <div class="timeline-list">
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>Graduação em Gestão de Tecnologia da Informação</h3>
-                            <p>Ensino Superior Completo</p>
+            <!-- COMPETÊNCIAS -->
+            <section class="block reveal" id="skills">
+                <div class="section-head"><span class="num">03</span><h3>Competências</h3></div>
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <h4>ERP &amp; Desenvolvimento</h4>
+                        <div class="tags">
+                            <span class="tag">Protheus</span>
+                            <span class="tag">Logix</span>
+                            <span class="tag">ADVPL</span>
+                            <span class="tag">MVC Protheus</span>
+                            <span class="tag">PO-UI</span>
+                            <span class="tag">Schedule</span>
                         </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="diploma-gestao-ti.pdf" target="_blank">🎓 Ver Diploma</a>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Dados &amp; Integrações</h4>
+                        <div class="tags">
+                            <span class="tag">SQL Informix</span>
+                            <span class="tag">Oracle</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">EDI</span>
+                            <span class="tag">REST</span>
+                            <span class="tag">API</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Negócio</h4>
+                        <div class="tags">
+                            <span class="tag">Implantação ERP</span>
+                            <span class="tag">Mapeamento de Processos</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SEÇÃO CERTIFICAÇÕES -->
-            <section id="certs">
-                <h2 class="section-title">Certificações Profissionais</h2>
-                <div class="timeline-list">
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - Configurador v12.1.2410</h3>
-                            <p>Certificação TOTVS Tecnologia (Linha Protheus)</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjExMjMyMDE3fQ==" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
+            <!-- PROJETOS -->
+            <section class="block reveal" id="projetos">
+                <div class="section-head"><span class="num">04</span><h3>Projetos e Atuação</h3></div>
+                <div class="projects">
 
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - Aplicações PO-UI e Serviços REST</h3>
-                            <p>Certificação TOTVS Tecnologia (Linha Protheus)</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjkyNDQxOTB9" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - ADVPL/BA</h3>
-                            <p>Playlist Suporte (Linha Protheus)</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjgyNTIyMTl9" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - Aplicativos BackOffice</h3>
-                            <p>Backoffice Protheus</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjc1ODg1MDR9" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - Programação para Não Programadores</h3>
-                            <p>Fundamentos de desenvolvimento Protheus</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjY2NDA5Nzh9" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>TOTVS - Procedimento de Migração de Versão</h3>
-                            <p>Atualização e migração do ambiente Protheus</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjY2Mzg2Nzh9" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>Udemy - Executar consultas SQL no Protheus com ADVPL</h3>
-                            <p>Executar consultas SQL no Protheus com ADVPL e Desenvolvimento de Relatórios</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://www.udemy.com/certificate/UC-e9f28de9-8b2a-40a0-9784-cd44f9c74a7d" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>SQL para Análise de Dados</h3>
-                            <p>Do Básico ao Avançado</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://penske.udemy.com/certificate/UC-9d0cec1a-1eab-4971-8cc9-92693771ff4d/" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>Protheus APSDU</h3>
-                            <p>Administração e manutenção de ambiente Protheus</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://penske.udemy.com/certificate/UC-06918c1c-3f33-4fc4-a94f-0db9a67c4e9f/" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>Protheus 12 - Arquitetura e Instalação</h3>
-                            <p>Infraestrutura e implantação</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://penske.udemy.com/certificate/UC-5b6bfcde-277f-486e-bc5b-bde4224df829/" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>DB2 IBM</h3>
-                            <p>Administração de Banco de Dados</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://penske.udemy.com/certificate/UC-0ba5d3a0-55fe-4ef9-acbb-4d8e5b1959d6/" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>ITIL Foundation</h3>
-                            <p>Fundamentos de Gestão de Serviços de TI</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://cursos.alura.com.br/certificate/f30c7abf-e125-4029-849f-7f82f4f8e0e2" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>COBIT 5</h3>
-                            <p>Governança de TI</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://cursos.alura.com.br/certificate/efce0345-51a8-4e9e-825b-68498cf33277" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>SAP - Gestão e Aplicações</h3>
-                            <p>Fundamentos ERP SAP</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://cursos.alura.com.br/certificate/93f7589c-3718-4b19-bc6c-96bd6656e5e7" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <h3>QA - Processos e Automação de Testes</h3>
-                            <p>Qualidade de Software</p>
-                        </div>
-                        <div class="timeline-action">
-                            <a class="btn-inline" href="https://cursos.alura.com.br/certificate/062c11ca-4c65-4a18-b871-95d63ca7de23" target="_blank">📜 Certificado</a>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- SEÇÃO PROJETOS E ATUAÇÃO -->
-            <section id="projetos">
-                <h2 class="section-title">Projetos e Atuação</h2>
-                <div class="projects-grid">
-                    
-                    <div class="project-card">
+                    <article class="project">
                         <div>
-                            <h3>Implantação ERP</h3>
+                            <span class="p-num">i.</span>
+                            <h4>Implantação ERP</h4>
                             <p>Condução do ciclo completo de implantação do ERP TOTVS Protheus, atuando desde a auditoria de MITs e levantamento de requisitos junto às áreas de negócio até a parametrização técnica de módulos. Responsável pelo desenho de processos, execução de cenários de testes integrados, homologação com usuários chave e acompanhamento crítico na fase de Go-live para garantir a virada de ambiente com segurança e integridade dos dados.</p>
                         </div>
-                        <div class="project-tags">
-                            <span>Protheus</span><span>Auditoria MIT</span><span>Levantamento de Requisitos</span><span>Go-live</span>
+                        <div class="tags">
+                            <span class="tag">Protheus</span><span class="tag">Auditoria MIT</span><span class="tag">Levantamento de Requisitos</span><span class="tag">Go-live</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="project-card">
+                    <article class="project">
                         <div>
-                            <h3>Integrações, EDI & APIs</h3>
+                            <span class="p-num">ii.</span>
+                            <h4>Integrações, EDI &amp; APIs</h4>
                             <p>Automação e troca eletrônica de dados estruturados entre sistemas corporativos. Experiência prática na integração do ERP com softwares satélites, como plataformas de WMS, utilizando APIs REST e comunicação via arquivos XML e JSON para otimizar processos logísticos e operacionais.</p>
                         </div>
-                        <div class="project-tags">
-                            <span>APIs REST</span><span>WMS</span><span>EDI</span><span>XML / JSON</span><span>ADVPL</span>
+                        <div class="tags">
+                            <span class="tag">APIs REST</span><span class="tag">WMS</span><span class="tag">EDI</span><span class="tag">XML / JSON</span><span class="tag">ADVPL</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="project-card">
+                    <article class="project">
                         <div>
-                            <h3>Desenvolvimento ADVPL</h3>
+                            <span class="p-num">iii.</span>
+                            <h4>Desenvolvimento ADVPL</h4>
                             <p>Desenvolvimento de customizações para o ecossistema Protheus, com foco na construção de telas utilizando a arquitetura MVC e desenvolvimento de relatórios especialistas. Possuo domínio no tratamento de arquivos estruturados, com experiência prática na manipulação de arquivos TXT e implementação de padrões CNAB para integração bancária. Atuação voltada para a criação de rotinas eficientes, garantindo a integridade dos dados e o suporte técnico às necessidades do negócio.</p>
                         </div>
-                        <div class="project-tags">
-                            <span>ADVPL MVC</span><span>Padrão CNAB</span><span>Arquivos TXT</span><span>Relatórios</span><span>Customizações</span>
+                        <div class="tags">
+                            <span class="tag">ADVPL MVC</span><span class="tag">Padrão CNAB</span><span class="tag">Arquivos TXT</span><span class="tag">Relatórios</span><span class="tag">Customizações</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="project-card">
+                    <article class="project">
                         <div>
-                            <h3>Mapeamento de Processos & Regras de Negócio</h3>
+                            <span class="p-num">iv.</span>
+                            <h4>Mapeamento de Processos &amp; Regras de Negócio</h4>
                             <p>Análise e mapeamento dos processos internos da empresa para alinhamento com o ERP. Atuação focada no entendimento das regras de negócio operacionais, identificação de gargalos e levantamento de necessidades reais para o desenho de customizações assertivas que tragam eficiência ao sistema.</p>
                         </div>
-                        <div class="project-tags">
-                            <span>Processos de Negócio</span><span>Customizações</span><span>Levantamento de Requisitos</span><span>Melhoria Contínua</span>
+                        <div class="tags">
+                            <span class="tag">Processos de Negócio</span><span class="tag">Customizações</span><span class="tag">Levantamento de Requisitos</span><span class="tag">Melhoria Contínua</span>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </section>
+
+            <!-- FORMAÇÃO -->
+            <section class="block reveal" id="formacao">
+                <div class="section-head"><span class="num">05</span><h3>Formação Acadêmica</h3></div>
+                <ul class="entries">
+                    <li class="entry">
+                        <a href="diploma-gestao-ti.pdf" target="_blank" rel="noopener">
+                            <div>
+                                <h4>Graduação em Gestão de Tecnologia da Informação</h4>
+                                <p>Ensino Superior Completo</p>
+                            </div>
+                            <span class="go">Ver diploma <svg class="icon"><use href="#i-arrow"/></svg></span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- CERTIFICAÇÕES -->
+            <section class="block reveal" id="certs">
+                <div class="section-head"><span class="num">06</span><h3>Certificações Profissionais</h3></div>
+                <ul class="entries">
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjExMjMyMDE3fQ==" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>Configurador v12.1.2410</h4><p>Certificação TOTVS Tecnologia (Linha Protheus)</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjkyNDQxOTB9" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>Aplicações PO-UI e Serviços REST</h4><p>Certificação TOTVS Tecnologia (Linha Protheus)</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjgyNTIyMTl9" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>ADVPL/BA</h4><p>Playlist Suporte (Linha Protheus)</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjc1ODg1MDR9" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>Aplicativos BackOffice</h4><p>Backoffice Protheus</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjY2NDA5Nzh9" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>Programação para Não Programadores</h4><p>Fundamentos de desenvolvimento Protheus</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://educacao.totvs.com/#/certificate-authenticity/eyJpZEVucm9sbG1lbnQiOjY2Mzg2Nzh9" target="_blank" rel="noopener">
+                        <div><span class="issuer">TOTVS</span><h4>Procedimento de Migração de Versão</h4><p>Atualização e migração do ambiente Protheus</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://www.udemy.com/certificate/UC-e9f28de9-8b2a-40a0-9784-cd44f9c74a7d" target="_blank" rel="noopener">
+                        <div><span class="issuer">Udemy</span><h4>Executar consultas SQL no Protheus com ADVPL</h4><p>Executar consultas SQL no Protheus com ADVPL e Desenvolvimento de Relatórios</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://penske.udemy.com/certificate/UC-9d0cec1a-1eab-4971-8cc9-92693771ff4d/" target="_blank" rel="noopener">
+                        <div><span class="issuer">Udemy</span><h4>SQL para Análise de Dados</h4><p>Do Básico ao Avançado</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://penske.udemy.com/certificate/UC-06918c1c-3f33-4fc4-a94f-0db9a67c4e9f/" target="_blank" rel="noopener">
+                        <div><span class="issuer">Udemy</span><h4>Protheus APSDU</h4><p>Administração e manutenção de ambiente Protheus</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://penske.udemy.com/certificate/UC-5b6bfcde-277f-486e-bc5b-bde4224df829/" target="_blank" rel="noopener">
+                        <div><span class="issuer">Udemy</span><h4>Protheus 12 - Arquitetura e Instalação</h4><p>Infraestrutura e implantação</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://penske.udemy.com/certificate/UC-0ba5d3a0-55fe-4ef9-acbb-4d8e5b1959d6/" target="_blank" rel="noopener">
+                        <div><span class="issuer">Udemy</span><h4>DB2 IBM</h4><p>Administração de Banco de Dados</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://cursos.alura.com.br/certificate/f30c7abf-e125-4029-849f-7f82f4f8e0e2" target="_blank" rel="noopener">
+                        <div><span class="issuer">Alura</span><h4>ITIL Foundation</h4><p>Fundamentos de Gestão de Serviços de TI</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://cursos.alura.com.br/certificate/efce0345-51a8-4e9e-825b-68498cf33277" target="_blank" rel="noopener">
+                        <div><span class="issuer">Alura</span><h4>COBIT 5</h4><p>Governança de TI</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://cursos.alura.com.br/certificate/93f7589c-3718-4b19-bc6c-96bd6656e5e7" target="_blank" rel="noopener">
+                        <div><span class="issuer">Alura</span><h4>SAP - Gestão e Aplicações</h4><p>Fundamentos ERP SAP</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                    <li class="entry"><a href="https://cursos.alura.com.br/certificate/062c11ca-4c65-4a18-b871-95d63ca7de23" target="_blank" rel="noopener">
+                        <div><span class="issuer">Alura</span><h4>QA - Processos e Automação de Testes</h4><p>Qualidade de Software</p></div>
+                        <span class="go">Certificado <svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </a></li>
+
+                </ul>
+            </section>
+
+            <footer>
+                <span>© 2026 João Paulo Dantas</span>
+                <a href="#">Voltar ao topo ↑</a>
+            </footer>
 
         </main>
     </div>
 
-    <footer>
-        © 2026 João Paulo Dantas • Analista de Sistemas ERP
-    </footer>
+    <script>
+        // Revela as seções suavemente ao rolar a página
+        const items = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            items.forEach((el) => io.observe(el));
+        } else {
+            items.forEach((el) => el.classList.add('visible'));
+        }
+    </script>
 
 </body>
 </html>
