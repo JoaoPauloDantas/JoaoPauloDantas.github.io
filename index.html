@@ -40,53 +40,105 @@
             padding: 0 18px 60px;
         }
 
-        /* ---------- CAPA E PERFIL ---------- */
-        .capa {
-            height: 150px;
-            background: var(--azul);
-            border-radius: 0 0 14px 14px;
-        }
-
+        /* ---------- TOPO (CAPA + PERFIL) ---------- */
         .perfil {
+            margin-top: 20px;
             background: #fff;
             border: 1px solid var(--borda);
-            border-radius: 12px;
-            margin-top: -60px;
-            padding: 0 28px 24px;
+            border-radius: 14px;
+        }
+
+        .capa {
+            height: 140px;
+            border-radius: 13px 13px 0 0;
+            background:
+                radial-gradient(circle at 85% -20%, rgba(255, 255, 255, 0.16), transparent 45%),
+                linear-gradient(120deg, #0f2f47 0%, #123a57 45%, #1b5680 100%);
             position: relative;
         }
 
-        .perfil img {
-            width: 128px;
-            height: 128px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #fff;
-            margin-top: -52px;
-            background: #fff;
+        /* textura discreta de linhas na capa */
+        .capa::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px);
         }
 
-        .perfil-linha {
+        .perfil-corpo {
+            padding: 0 28px 24px;
+        }
+
+        .perfil-topo {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            gap: 20px;
-            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: -64px;
+            position: relative;
+            z-index: 1;
         }
 
+        .foto {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            background: #fff;
+            box-shadow: 0 4px 14px rgba(15, 47, 71, 0.18);
+            flex-shrink: 0;
+        }
+
+        .redes { display: flex; gap: 8px; padding-bottom: 6px; }
+
+        .rede {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--borda);
+            color: #3d4650;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .rede svg { width: 18px; height: 18px; fill: currentColor; }
+
         .perfil h1 {
-            margin: 6px 0 2px;
-            font-size: 1.75rem;
+            margin: 14px 0 0;
+            font-size: 1.8rem;
             line-height: 1.2;
         }
 
-        .perfil .cargo { margin: 0; color: var(--cinza); }
+        .perfil .cargo { margin: 2px 0 0; color: var(--cinza); font-size: 1.02rem; }
+
+        .perfil .resumo {
+            margin: 12px 0 0;
+            color: #3d4650;
+            max-width: 60ch;
+        }
+
+        .perfil-rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--borda);
+        }
 
         .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
 
         .botao {
-            display: inline-block;
-            padding: 8px 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 8px 18px;
             border-radius: 999px;
             font-size: 0.92rem;
             font-weight: 600;
@@ -286,13 +338,63 @@
             color: var(--cinza);
         }
 
+        /* efeitos de hover só em quem tem mouse (evita "hover preso" no toque) */
+        @media (hover: hover) {
+            .rede:hover { color: #fff; background: var(--azul-link); border-color: var(--azul-link); }
+        }
+
+        @media (hover: none) {
+            .cert:hover { transform: none; box-shadow: none; }
+        }
+
+        /* ---------- CELULAR ---------- */
         @media (max-width: 640px) {
-            .capa { height: 110px; }
-            .perfil { padding: 0 18px 20px; }
-            .perfil img { width: 104px; height: 104px; }
-            .painel { padding: 20px 18px; }
+            body { font-size: 15.5px; }
+            .page { padding: 0 12px calc(40px + env(safe-area-inset-bottom)); }
+
+            .perfil { margin-top: 12px; }
+            .capa { height: 104px; }
+            .perfil-corpo { padding: 0 18px 20px; text-align: center; }
+
+            .perfil-topo {
+                flex-direction: column;
+                align-items: center;
+                margin-top: -56px;
+                gap: 12px;
+            }
+
+            .foto { width: 112px; height: 112px; }
+            .redes { padding: 0; }
+            .rede { width: 44px; height: 44px; }
+
+            .perfil h1 { font-size: 1.55rem; margin-top: 12px; }
+            .perfil .resumo { margin-left: auto; margin-right: auto; font-size: 0.95rem; }
+
+            .perfil-rodape { flex-direction: column; align-items: stretch; }
+            .perfil-rodape .chips { justify-content: center; }
+            .acoes { display: grid; grid-template-columns: 1fr 1fr; }
+            .botao { min-height: 46px; padding: 8px 12px; }
+
+            /* abas: rolagem lateral com dica visual de que há mais itens */
+            .abas {
+                margin-top: 12px;
+                border-radius: 10px;
+                -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+                mask-image: linear-gradient(90deg, #000 85%, transparent);
+            }
+            .abas.fim {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            .aba { padding: 14px 15px; font-size: 0.92rem; min-height: 48px; }
+
+            .painel { margin-top: 12px; padding: 22px 18px; scroll-margin-top: 60px; }
+            h2 { font-size: 1.2rem; }
+            .item { padding-left: 14px; }
             .certs { grid-template-columns: 1fr; }
-            .aba { padding: 13px 14px; font-size: 0.9rem; }
+            .cert { padding: 14px; }
+            .contatos { grid-template-columns: 1fr; }
+            .formacao { flex-direction: column; align-items: stretch; text-align: left; }
         }
     </style>
 </head>
@@ -300,18 +402,47 @@
 <body>
 <div class="page">
 
-    <div class="capa"></div>
-
     <header class="perfil">
-        <img src="foto1.jpg" alt="Foto de João Paulo Dantas">
-        <div class="perfil-linha">
-            <div>
-                <h1>João Paulo Dantas</h1>
-                <p class="cargo">Analista de Sistemas ERP · Protheus e Logix</p>
+        <div class="capa"></div>
+
+        <div class="perfil-corpo">
+            <div class="perfil-topo">
+                <img class="foto" src="foto-perfil.jpg" width="132" height="132" alt="Foto de João Paulo Dantas">
+                <nav class="redes" aria-label="Redes e contato">
+                    <a class="rede" href="https://www.linkedin.com/in/joão-paulo-dantas-207416240" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>
+                    </a>
+                    <a class="rede" href="https://github.com/JoaoPauloDantas" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+                        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    </a>
+                    <a class="rede" href="https://wa.me/5511953302043" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.3c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.9-.2 1.7-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.1-2.3-.2-.5-.2-1.2-.4-2.1-.8-3.6-1.6-6-5.2-6.2-5.4-.2-.2-1.4-1.9-1.4-3.6s.9-2.6 1.3-2.9c.3-.3.6-.4.8-.4z"/></svg>
+                    </a>
+                    <a class="rede" href="mailto:joaopaulo_74@outlook.com" title="E-mail" aria-label="E-mail">
+                        <svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 3.2V18h16V7.2l-8 5.6zM5.8 6 12 10.4 18.2 6z"/></svg>
+                    </a>
+                </nav>
             </div>
-            <div class="acoes">
-                <a class="botao cheio" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a>
-                <a class="botao vazio" href="#contato" data-ir="contato">Fale comigo</a>
+
+            <h1>João Paulo Dantas</h1>
+            <p class="cargo">Analista de Sistemas ERP · TOTVS Protheus e Logix</p>
+            <p class="resumo">
+                Trabalho com suporte, parametrização, implantação e desenvolvimento em ADVPL,
+                além de integrações de dados com SQL, EDI e REST.
+            </p>
+
+            <div class="perfil-rodape">
+                <div class="chips">
+                    <span class="chip">Protheus</span>
+                    <span class="chip">Logix</span>
+                    <span class="chip">ADVPL</span>
+                    <span class="chip">SQL</span>
+                    <span class="chip">REST / EDI</span>
+                </div>
+                <div class="acoes">
+                    <a class="botao cheio" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a>
+                    <a class="botao vazio" href="#contato" data-ir="contato">Fale comigo</a>
+                </div>
             </div>
         </div>
     </header>
@@ -487,13 +618,14 @@
 <script>
     const abas = [...document.querySelectorAll('.aba')];
     const indicador = document.querySelector('.indicador');
+    const barra = document.querySelector('.abas');
 
     function moverIndicador(aba) {
         indicador.style.width = aba.offsetWidth + 'px';
         indicador.style.transform = 'translateX(' + aba.offsetLeft + 'px)';
     }
 
-    function abrir(id, focar) {
+    function abrir(id, focar, rolar, carregando) {
         const aba = abas.find((a) => a.getAttribute('aria-controls') === id);
         if (!aba) return;
 
@@ -511,13 +643,31 @@
         });
 
         moverIndicador(aba);
-        aba.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        if (focar) aba.focus();
-        history.replaceState(null, '', '#' + id);
+
+        // centraliza a aba ativa na barra (útil no celular)
+        if (barra.scrollWidth > barra.clientWidth) {
+            barra.scrollTo({
+                left: aba.offsetLeft - (barra.clientWidth - aba.offsetWidth) / 2,
+                behavior: rolar ? 'smooth' : 'auto'
+            });
+        }
+
+        // se a barra já está "grudada" no topo, volta para o início do conteúdo
+        if (rolar && barra.getBoundingClientRect().top <= 1) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        if (focar) aba.focus({ preventScroll: true });
+        if (!carregando) history.replaceState(null, '', '#' + id);
     }
 
+    function marcarFim() {
+        barra.classList.toggle('fim', barra.scrollLeft + barra.clientWidth >= barra.scrollWidth - 4);
+    }
+    barra.addEventListener('scroll', marcarFim, { passive: true });
+
     abas.forEach((aba, i) => {
-        aba.addEventListener('click', () => abrir(aba.getAttribute('aria-controls')));
+        aba.addEventListener('click', () => abrir(aba.getAttribute('aria-controls'), false, true));
         aba.addEventListener('keydown', (e) => {
             let j = null;
             if (e.key === 'ArrowRight') j = (i + 1) % abas.length;
@@ -526,7 +676,7 @@
             if (e.key === 'End') j = abas.length - 1;
             if (j !== null) {
                 e.preventDefault();
-                abrir(abas[j].getAttribute('aria-controls'), true);
+                abrir(abas[j].getAttribute('aria-controls'), true, true);
             }
         });
     });
@@ -536,16 +686,17 @@
         link.addEventListener('click', (e) => {
             e.preventDefault();
             abrir(link.dataset.ir);
-            document.querySelector('.abas').scrollIntoView({ behavior: 'smooth' });
+            barra.scrollIntoView({ behavior: 'smooth' });
         });
     });
 
     // Abre a aba indicada no endereço (ex.: #certificacoes)
     const inicial = location.hash.slice(1);
     const ativa = abas.find((a) => a.getAttribute('aria-controls') === inicial) || abas[0];
-    abrir(ativa.getAttribute('aria-controls'));
+    abrir(ativa.getAttribute('aria-controls'), false, false, true);
+    marcarFim();
 
-    window.addEventListener('resize', () => moverIndicador(abas.find((a) => a.tabIndex === 0)));
+    window.addEventListener('resize', () => { moverIndicador(abas.find((a) => a.tabIndex === 0)); marcarFim(); });
     window.addEventListener('hashchange', () => abrir(location.hash.slice(1)));
 </script>
 </body>
