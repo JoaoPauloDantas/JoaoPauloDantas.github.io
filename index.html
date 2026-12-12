@@ -28,42 +28,103 @@
             font-size: 16px;
             line-height: 1.65;
             color: var(--texto);
-            background: var(--fundo);
+            position: relative;
+            min-height: 100vh;
+            /* laterais: brilhos suaves de azul + pontilhado discreto */
+            background:
+                radial-gradient(900px 600px at -10% 70%, rgba(10, 102, 194, 0.07), transparent 60%),
+                radial-gradient(800px 600px at 110% 40%, rgba(27, 86, 128, 0.08), transparent 60%),
+                radial-gradient(rgba(18, 58, 87, 0.09) 1px, transparent 1.2px) 0 0 / 22px 22px,
+                var(--fundo);
+            background-attachment: fixed;
+        }
+
+        /* faixa azul de ponta a ponta no topo */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background:
+                radial-gradient(600px 300px at 80% -10%, rgba(255, 255, 255, 0.14), transparent 70%),
+                radial-gradient(500px 260px at 10% 120%, rgba(10, 102, 194, 0.35), transparent 70%),
+                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 16px),
+                linear-gradient(120deg, #0d2a40 0%, #123a57 50%, #1b5680 100%);
+            border-radius: 0 0 50% 50% / 0 0 40px 40px;
         }
 
         a { color: var(--azul-link); text-decoration: none; }
         a:hover { text-decoration: underline; }
 
         .page {
+            position: relative;
             max-width: 880px;
             margin: 0 auto;
             padding: 0 18px 60px;
         }
 
-        /* ---------- TOPO (CAPA + PERFIL) ---------- */
+        /* ---------- BARRA DO TOPO ---------- */
+        .barra-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 68px;
+            color: #fff;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .marca:hover { text-decoration: none; }
+
+        .marca b {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+        }
+
+        .barra-topo nav { display: flex; gap: 4px; }
+
+        .barra-topo nav a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.92rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .barra-topo nav a:hover {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* ---------- PERFIL ---------- */
         .perfil {
-            margin-top: 20px;
+            margin-top: 72px;
             background: #fff;
             border: 1px solid var(--borda);
-            border-radius: 14px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px -24px rgba(13, 42, 64, 0.45);
+            animation: subir 0.6s ease both;
         }
 
-        .capa {
-            height: 140px;
-            border-radius: 13px 13px 0 0;
-            background:
-                radial-gradient(circle at 85% -20%, rgba(255, 255, 255, 0.16), transparent 45%),
-                linear-gradient(120deg, #0f2f47 0%, #123a57 45%, #1b5680 100%);
-            position: relative;
-        }
-
-        /* textura discreta de linhas na capa */
-        .capa::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px);
+        @keyframes subir {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: none; }
         }
 
         .perfil-corpo {
@@ -75,7 +136,7 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 16px;
-            margin-top: -64px;
+            margin-top: -66px;
             position: relative;
             z-index: 1;
         }
@@ -151,6 +212,149 @@
         .botao.cheio:hover { background: #004182; border-color: #004182; }
         .botao.vazio:hover { background: #eaf2fb; }
 
+        /* ---------- BANNER NA FAIXA DE CIMA ---------- */
+        .faixa-erp {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 14px;
+            height: 72px;
+            padding-right: 6px;
+            color: #fff;
+        }
+
+        .faixa-erp small {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 4px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+        }
+
+        .faixa-erp strong {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1;
+        }
+
+        .faixa-erp i {
+            font-style: normal;
+            color: #6fb3ec;
+            margin: 0 4px;
+        }
+
+        .faixa-erp + .perfil { margin-top: 0; }
+
+        /* ---------- CARTÕES PROTHEUS / LOGIX ---------- */
+        .erps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .erp {
+            --cor: #0a66c2;
+            --cor-escura: #0d2a40;
+            background: #fff;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 30px -22px rgba(13, 42, 64, 0.5);
+        }
+
+        .erp.logix { --cor: #0f8a7a; --cor-escura: #0b3b3a; }
+
+        .erp-topo {
+            position: relative;
+            padding: 18px 20px 16px;
+            color: #fff;
+            background:
+                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 12px),
+                linear-gradient(135deg, var(--cor-escura), var(--cor));
+        }
+
+        .erp-topo small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .erp-topo h2 {
+            margin: 2px 0 0;
+            font-size: 1.6rem;
+            line-height: 1.15;
+            color: #fff;
+        }
+
+        /* letra grande de marca d'água no canto */
+        .erp-topo::after {
+            content: attr(data-letra);
+            position: absolute;
+            right: 12px;
+            bottom: -18px;
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        .erp ul {
+            list-style: none;
+            margin: 0;
+            padding: 14px 20px 18px;
+        }
+
+        .erp li {
+            position: relative;
+            padding: 6px 0 6px 24px;
+            font-size: 0.9rem;
+            color: #3d4650;
+            border-bottom: 1px dashed var(--borda);
+        }
+
+        .erp li:last-child { border-bottom: 0; }
+
+        .erp li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--cor);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+        }
+
+        /* Telas largas: os cartões vão para as laterais, fixos */
+        @media (min-width: 1400px) {
+            .erps { display: block; margin: 0; height: 0; }
+
+            .erp {
+                position: fixed;
+                top: 140px;
+                width: 220px;
+                z-index: 5;
+                animation: subir 0.6s 0.15s ease both;
+            }
+
+            .erp.protheus { left: calc(50% - 440px - 244px); }
+            .erp.logix    { right: calc(50% - 440px - 244px); }
+        }
+
         /* ---------- ABAS ---------- */
         .abas {
             position: sticky;
@@ -216,6 +420,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .painel.entrando { animation: none; }
+            .perfil, .erp { animation: none !important; }
             .indicador { transition: none; }
         }
 
@@ -352,14 +557,21 @@
             body { font-size: 15.5px; }
             .page { padding: 0 12px calc(40px + env(safe-area-inset-bottom)); }
 
-            .perfil { margin-top: 12px; }
-            .capa { height: 104px; }
+            body::before { height: 300px; border-radius: 0 0 50% 50% / 0 0 24px 24px; }
+            .barra-topo { height: 58px; }
+            .marca span { display: none; }
+            .perfil { margin-top: 64px; }
+            .faixa-erp { justify-content: center; height: 64px; padding: 0; gap: 10px; }
+            .faixa-erp strong { font-size: 1.45rem; }
+            .faixa-erp small { font-size: 0.65rem; }
+            .faixa-erp + .perfil { margin-top: 62px; }
+            .erps { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
             .perfil-corpo { padding: 0 18px 20px; text-align: center; }
 
             .perfil-topo {
                 flex-direction: column;
                 align-items: center;
-                margin-top: -56px;
+                margin-top: -58px;
                 gap: 12px;
             }
 
@@ -402,8 +614,20 @@
 <body>
 <div class="page">
 
+    <div class="barra-topo">
+        <a class="marca" href="#" aria-label="Início"><b>JP</b><span>João Paulo Dantas</span></a>
+        <nav aria-label="Atalhos">
+            <a href="curriculo.pdf" target="_blank" rel="noopener">Currículo</a>
+            <a href="#contato" data-ir="contato">Contato</a>
+        </nav>
+    </div>
+
+    <div class="faixa-erp" aria-label="ERPs TOTVS">
+        <small>ERP TOTVS</small>
+        <strong>Protheus<i>·</i>Logix</strong>
+    </div>
+
     <header class="perfil">
-        <div class="capa"></div>
 
         <div class="perfil-corpo">
             <div class="perfil-topo">
@@ -446,6 +670,36 @@
             </div>
         </div>
     </header>
+
+    <section class="erps" aria-label="Atuação por ERP">
+        <article class="erp protheus">
+            <div class="erp-topo" data-letra="P">
+                <small>TOTVS</small>
+                <h2>Protheus</h2>
+            </div>
+            <ul>
+                <li>Implantação e Go-live</li>
+                <li>Parametrização de módulos</li>
+                <li>ADVPL: telas MVC e relatórios</li>
+                <li>CNAB e arquivos TXT</li>
+                <li>APIs REST e PO-UI</li>
+                <li>Migração de versão</li>
+            </ul>
+        </article>
+        <article class="erp logix">
+            <div class="erp-topo" data-letra="L">
+                <small>TOTVS</small>
+                <h2>Logix</h2>
+            </div>
+            <ul>
+                <li>Suporte ao sistema</li>
+                <li>Parametrização de módulos</li>
+                <li>Projetos de implantação</li>
+                <li>Levantamento de requisitos</li>
+                <li>Mapeamento de processos</li>
+            </ul>
+        </article>
+    </section>
 
     <nav class="abas" role="tablist" aria-label="Seções do portfólio">
         <button class="aba" role="tab" id="aba-sobre" aria-controls="sobre" aria-selected="true">Sobre</button>
